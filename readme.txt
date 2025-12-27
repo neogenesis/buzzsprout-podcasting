@@ -4,15 +4,27 @@ Donate link: http://www.buzzsprout.com/
 Tags: audio, audio player, Blubrry, buzzsprout, castmyblog, embed, enclosure, episode, episodes, feed, feedburner, flash, flv, id3, HTML5, HTML5 audio, iphone, iTunes, m4v, media, mediacaster, media player, mp3, MP4, music, player, plugin, podbean, podcast, podcast.de, podcaster, podcasting, podlove, post, posts, rss, rss2, seriously simple podcasting, simple, simple podcasting, social, soundcloud, statistics, stats, webm, WP-boxCast, youtube, zune
 Requires at least: 2.7
 Tested up to: 6.6.2
-Stable tag: 1.8.7
+Stable tag: 1.9.0
 
-Pull podcast episodes from your Buzzsprout account and quickly add them to your blog posts with beautiful HTML5 audio players.
+Automatically import and manage podcast episodes from Buzzsprout RSS feeds. Supports multiple feeds, creates podcast post types with episode metadata, and syncs episodes hourly.
 
 == Description ==
 [Buzzsprout](http://www.buzzsprout.com) is the best way to publish a podcast online. From secure and reliable hosting to full iTunes support, HTML5 players, show statistics, and of course, this WordPress plugin, Buzzsprout has everything you need to publish and promote your podcast!
 
 = The Buzzsprout WordPress Plugin =
-The Buzzsprout podcasting plugin fetches your podcast episodes from your Buzzsprout feed URL and gives you the option to embed episodes in your page or post on-the-fly. It really is that simple.
+The Buzzsprout podcasting plugin automatically imports your podcast episodes from your Buzzsprout RSS feeds and creates them as WordPress posts. It supports multiple RSS feeds, creates podcast categories automatically, and syncs episodes every hour.
+
+= New Features in Version 1.9.0 =
+
+* **Podcast Post Type**: Episodes are now imported as a custom post type "podcast" with full WordPress post functionality
+* **Multiple RSS Feeds**: Add multiple podcast RSS feeds - each feed creates its own podcast category
+* **Automatic Category Creation**: Each RSS feed automatically creates a podcast category named after the podcast title
+* **Category Metadata**: Podcast images and descriptions are automatically synced to category metadata
+* **Episode Metadata**: Episode MP3 URLs and duration are stored as post meta for easy access
+* **Automatic Migration**: Episodes are automatically imported from RSS feeds every hour via WP Cron
+* **Migration Logging**: Comprehensive logging system tracks all migration activities
+* **Manual Sync**: Trigger manual sync from the settings page
+* **Unique Episode Detection**: Prevents duplicate episodes based on episode title
 
 * Comes free with all Buzzsprout plans
 * Is easy to install into your WordPress dashboard
@@ -54,7 +66,8 @@ Learn how with Buzzsprout’s free [how to create a podcast guide](http://www.bu
 2. Extract into a folder
 3. Upload the entire folder to `wp-content/plugins/` directory of your WordPress installation
 4. Enable it via Plugins panel
-5. Specify the Buzzsprout feed URL you want to retrieve episodes from and other options under Settings->Buzzsprout Podcasting
+5. Go to Settings->Buzzsprout Podcasting and add one or more RSS feed URLs
+6. Episodes will automatically sync every hour, or you can trigger a manual sync from the settings page
 
 == Screenshots ==
 1. Buzzsprout’s simple wordpress plugin sits in your “add media” bin and fetches episodes from your Buzzsprout account for easy embedding into your pages or posts.
@@ -62,10 +75,37 @@ Learn how with Buzzsprout’s free [how to create a podcast guide](http://www.bu
 3. The large player automatically updates with your newest episodes and can be customized to only fetch episodes with specific tags.
 
 = Usage =
+
+= Automatic Episode Import =
+1. Add one or more RSS feed URLs in Settings->Buzzsprout Podcasting
+2. Episodes will automatically sync every hour from your RSS feeds
+3. Each RSS feed creates a podcast category automatically (named after the podcast title)
+4. Episodes are imported as "podcast" post type with the following data:
+   * Episode title → Post title
+   * Episode description → Post content
+   * Episode date → Post date
+   * Episode MP3 URL → Stored in post meta `_podcast_episode_mp3_url`
+   * Episode duration → Stored in post meta `_podcast_episode_duration`
+5. View imported episodes in the "Podcasts" menu in your WordPress admin
+6. Check migration logs in the settings page to monitor sync activity
+
+= Manual Episode Embedding (Legacy Feature) =
 1. The Buzzsprout Podcasting plugin drops a new option into your "Add Media" window. Click the add media icon and then select the "Buzzsprout Podcasting" tab to select the episode you would like to include within your post.
 2. Once you select the episode you would like to include, a shortcode will be added to your post. You can feel free to move this around, to wherever you would like the episode to appear within your post.
 
 == Changelog ==
+= 1.9.0 =
+* Major update: Added automatic episode migration from RSS feeds
+* New podcast post type for managing episodes
+* Support for multiple RSS feeds
+* Automatic podcast category creation from RSS feeds
+* Category images and descriptions synced from RSS
+* Episode metadata (MP3 URL and duration) stored as post meta
+* WP Cron integration for hourly automatic sync
+* Migration logging system for monitoring
+* Manual sync button in settings
+* Unique episode detection to prevent duplicates
+
 = 1.8.7 =
 * Fix for shortcode tag insertion bug
 
@@ -150,6 +190,9 @@ Learn how with Buzzsprout’s free [how to create a podcast guide](http://www.bu
 * Initial version
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+Major update with automatic episode migration. Episodes from your RSS feeds will now be automatically imported as podcast posts. Multiple RSS feeds are now supported, and each feed creates its own podcast category. Check the settings page for migration logs and manual sync options.
 
 = 1.8.5 =
 Updated for latest version of WordPress 6.4
